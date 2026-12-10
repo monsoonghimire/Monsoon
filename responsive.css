@@ -1,0 +1,21 @@
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  .nav-menu{position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;padding:.5rem 1.5rem 1rem;background:rgba(10,11,13,.97);border-bottom:1px solid var(--line);display:none}
+  .nav-menu.is-open{display:flex}
+  .nav-menu a{padding:.9rem .5rem;border-radius:0;border-bottom:1px solid var(--line)}
+  .about-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+  .portrait{max-width:260px}
+  .skill-row{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  .section{padding-top:var(--space-5)}
+}
+@media (max-width:560px){
+  .container{width:min(100% - 2rem,var(--maxw))}
+  .brand-name{display:none}
+  .project{grid-template-columns:minmax(0,1fr);gap:.25rem;padding-inline:.5rem;margin-inline:-.5rem}
+  .project dl{grid-template-columns:minmax(0,1fr)}
+  .project dt{padding-top:.5rem}
+  .hero-actions .btn{flex:1 1 140px}
+  .social-inline{margin-left:0;width:100%}
+  .timeline li{padding-left:var(--space-3)}
+}
+@media (min-width:1600px){:root{--maxw:1200px}}
