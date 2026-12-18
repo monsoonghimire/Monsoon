@@ -93,7 +93,21 @@ ${local(c.file) ? `<a class="preview" href="${c.file}"><img width="${c.width}" h
   )
   .join("\n");
 const portrait = local(p.photo);
-if (!portrait || certificates.some(c => !local(c.file))) throw Error("Missing portfolio media");
+if (!portrait || certificates.some((c) => !local(c.file)))
+  throw Error("Missing portfolio media");
+const work = projects
+  .map(
+    (
+      x,
+    ) => `<article><h3>${e(x.name)}</h3><p>${e(x.status)} · ${e(x.summary)}</p>
+${x.repo ? `<a href="${url(x.repo)}">Source code</a>` : ""} ${x.demo ? `<a href="${url(x.demo)}">Demo</a>` : ""}</article>`,
+  )
+  .join("");
+const github = social.find((s) => s.icon === "github");
+const intro = data.projectIntro;
+const projectBody = `<div class="project-body">
+${work || `<h3>${e(intro.title)}</h3><p>${e(intro.description)}</p>`}
+<a class="github-link" href="${url(github.url)}">${e(intro.action)} ${icon("arrow")}</a></div>`;
 const home = `<a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap" aria-label="Main">
 ${logo}
@@ -108,7 +122,7 @@ ${logo}
 ]
   .map(
     (label) =>
-      `<a href="${label === "Projects" ? "projects.html" : "#" + label.toLowerCase()}">${label}${label === "Contact" ? icon("arrow") : ""}</a>`,
+      `<a href="${"#" + label.toLowerCase()}">${label}${label === "Contact" ? icon("arrow") : ""}</a>`,
   )
   .join("\n")}</div>
 </nav></header>
@@ -133,24 +147,16 @@ ${social
 <section id="about"><h2>About me</h2><div>${p.about.map((a) => `<p>${e(a)}</p>`).join("\n")}</div></section>
 <section id="skills"><h2>Technical skills</h2><ul>${skills.map((s) => `<li>${icon(s.icon)}<h3>${e(s.name)}</h3>${e(s.level)}</li>`).join("\n")}</ul></section>
 <section id="certificates"><h2>Certificates</h2><div class="gallery">${certs}</div></section>
+<section id="projects"><h2>Projects</h2>${projectBody}</section>
 <section id="contact"><div><h2>Let's connect.</h2><p>${e(data.contactIntro)}</p></div>
 <div class="rows">${social.map((s) => `<a href="${contactURL(s)}">${icon(s.icon)}<strong>${e(s.label)}</strong><span>${e(s.value)}</span>${icon("arrow")}</a>`).join("\n")}</div></section>
 </main>
 <footer class="wrap">${logo}<small>© ${new Date().getFullYear()} ${e(p.name)}</small></footer>
 <dialog aria-label="Certificate viewer"><button aria-label="Close certificate">${icon("close")}</button><img alt=""><a href="#certificates">Open original image ${icon("arrow")}</a></dialog>
 <script src="js/main.js"></script>`;
-const work = projects
-  .map(
-    (
-      x,
-    ) => `<article><h2>${e(x.name)}</h2><p>${e(x.status)} · ${e(x.summary)}</p>
-${x.repo ? `<a href="${url(x.repo)}">Source code</a>` : ""} ${x.demo ? `<a href="${url(x.demo)}">Demo</a>` : ""}</article>`,
-  )
-  .join("");
-const github = social.find((s) => s.icon === "github");
 const pages = {
   index: home,
-  projects: `<main class="single"><h1>Projects</h1>${work}<a class="button" href="${url(github.url)}">GitHub ${icon("arrow")}</a></main>`,
+  projects: `<main class="single"><h1>Projects</h1>${projectBody.replaceAll("<h3>", "<h2>").replaceAll("</h3>", "</h2>")}<a href="index.html#projects">Back to portfolio</a></main>`,
   404: '<main class="single"><h1>Page not found.</h1><a class="button" href="/">Back home</a></main>',
 };
 for (const [name, body] of Object.entries(pages)) {

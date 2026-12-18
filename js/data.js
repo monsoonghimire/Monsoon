@@ -12,10 +12,8 @@ module.exports = {
     intro:
       "Science student, aspiring developer and technology enthusiast from Nepal. Exploring the intersection of programming, artificial intelligence and creative design.",
     about: [
-      "I'm Monsoon Ghimire, a science student and aspiring developer from Nepal, currently pursuing Class 12 Science at Everest English Boarding School.",
-      "My interests lie in software development, artificial intelligence and creative design. I enjoy exploring how technology works, experimenting with new ideas and turning what I learn into practical digital projects.",
-      "Beyond programming, I enjoy gaming, discovering emerging technologies and developing new skills. I believe meaningful progress comes from curiosity, consistency and a willingness to keep learning.",
-      "My ambition is to build a career in software development and artificial intelligence while creating technology that makes a meaningful difference.",
+      "I'm Monsoon Ghimire, a science student and aspiring developer from Nepal with a passion for artificial intelligence, machine learning and data science.",
+      "I enjoy programming, UI/UX design and digital editing, combining technology with creativity while continuously learning and building new skills.",
     ],
   },
   skills: [
@@ -56,6 +54,11 @@ module.exports = {
       file: "assets/certificates/Rtcfcertificate.webp",
     },
   ],
+  projectIntro: {
+    title: "Coming soon.",
+    description: "A space for my ideas, experiments and personal projects.",
+    action: "Explore my GitHub",
+  },
   projects: [],
   contactIntro:
     "Always open to meaningful conversations, new ideas and opportunities to learn.",
