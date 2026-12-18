@@ -161,7 +161,9 @@
     safe(renderJourney, "journey"); safe(setupContact, "contact");
     safe(function () { byId("year").textContent = new Date().getFullYear(); }, "year");
     safe(P.initNavigation, "navigation");
-    P.reveal(document);
+    if (typeof P.reveal === "function") {
+      safe(function () { P.reveal(document); }, "animations");
+    }
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();
