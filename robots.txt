@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://monsoonghimire.com.np/sitemap.xml

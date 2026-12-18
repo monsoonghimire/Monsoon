@@ -1,23 +1,21 @@
-/* Reveal-on-scroll. Elements with .reveal fade in once; skipped for reduced motion. */
+/* Animate once on entry. Unobserved elements remain readable. */
 (function () {
   "use strict";
   var P = (window.Portfolio = window.Portfolio || {});
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var supported = "IntersectionObserver" in window && !reduce;
-  var io = null;
-
-  if (supported) {
-    document.documentElement.classList.add("js-ready");
-    io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+  P.reveal = function (root) {
+    if (typeof window.IntersectionObserver !== "function" ||
+        (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  }
-
-  P.reveal = function (root) {
-    (root || document).querySelectorAll(".reveal:not(.is-visible)").forEach(function (el) {
-      if (io) { io.observe(el); } else { el.classList.add("is-visible"); }
+    root.querySelectorAll(".reveal:not(.is-visible)").forEach(function (element) {
+      observer.observe(element);
     });
   };
 })();
