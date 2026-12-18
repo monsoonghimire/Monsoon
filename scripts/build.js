@@ -29,7 +29,9 @@ const e = (value) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 function url(value) {
-  if (new URL(value).protocol !== "https:") throw Error("Expected HTTPS");
+  const target = new URL(value);
+  if (target.protocol !== "https:" || target.username || target.password)
+    throw Error("Expected a public HTTPS URL without credentials");
   return e(value);
 }
 function local(file) {
@@ -79,6 +81,8 @@ function page(name, body) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${heading}</title>
 <meta name="description" content="${e(name === "projects" ? "Projects by " + p.name + " on GitHub." : p.intro)}">
@@ -102,6 +106,11 @@ ${body}
 }
 const logo =
   '<a class="logo" href="#home" aria-label="Monsoon Ghimire home">monsoon.</a>';
+// Require approved, reviewable public variants. The suffix alone cannot prove stamping.
+for (const cert of certificates) {
+  if (!/^assets\/certificates\/[a-z0-9_-]+-portfolio\.webp$/i.test(cert.file))
+    throw Error("Expected a watermarked -portfolio.webp certificate");
+}
 const certs = certificates
   .map(
     (c) => `<article>
@@ -171,7 +180,7 @@ ${social
 <div class="rows">${social.map((s) => `<a href="${contactURL(s)}">${icon(s.icon)}<strong>${e(s.label)}</strong><span>${e(s.value)}</span>${icon("arrow")}</a>`).join("\n")}</div></section>
 </main>
 <footer class="wrap">${logo}<small>© ${new Date().getFullYear()} ${e(p.name)}</small></footer>
-<dialog aria-label="Certificate viewer"><button aria-label="Close certificate">${icon("close")}</button><img alt=""><a href="#certificates">Open original image ${icon("arrow")}</a></dialog>
+<dialog aria-label="Certificate viewer"><button aria-label="Close certificate">${icon("close")}</button><img alt=""><a href="#certificates">Open full-size image ${icon("arrow")}</a></dialog>
 <script src="${browserScript}"></script>`;
 const pages = {
   index: home,

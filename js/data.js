@@ -39,7 +39,7 @@ module.exports = {
       details: "121 video tutorials, 16 modules and 10 challenges",
       width: 1600,
       height: 1182,
-      file: "assets/certificates/pythoncertificate.webp",
+      file: "assets/certificates/pythoncertificate-portfolio.webp",
     },
     {
       title: "Mastering AI with Effective Prompt Engineering",
@@ -51,7 +51,7 @@ module.exports = {
       details: "2 hours",
       width: 1179,
       height: 810,
-      file: "assets/certificates/Rtcfcertificate.webp",
+      file: "assets/certificates/Rtcfcertificate-portfolio.webp",
     },
   ],
   projectIntro: {

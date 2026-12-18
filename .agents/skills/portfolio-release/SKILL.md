@@ -26,6 +26,14 @@ Exact candidate SHA, main SHA, latest successful Pages deployment, reviewed diff
 - Inspect the public HTML, CSS and JS with ordinary and fresh requests. Check HTTP status, MIME types, cache headers and SHA-256 digests against the candidate. Test a returning browser and check the console. Report mixed versions separately from deployment failures.
 - If stale, distinguish browser storage from CDN caching using response headers and fresh requests. Do not change Cloudflare, purge caches or roll back without authorization.
 
+## Security and privacy
+- Inspect the approved diff, assets, all previews, document metadata, URLs and reachable history for private details and credentials. Report locations without reproducing sensitive values. Never stage private originals or raw audit logs.
+- Confirm both the gallery link and viewer use a permanently stamped public copy. Inspect signatures, codes, identifying fields and legibility. Verify old media URLs and screenshot paths, including caches. A watermark cannot prevent copying.
+- Check HTTP redirect, TLS verification limitations, mixed content, CSP, framing, nosniff, referrer, permissions, HSTS, DNSSEC and branch protection. Separate live observations from proposed Cloudflare changes. Keep infrastructure and history unchanged without explicit approval.
+- Test CSS, local fonts, the portrait data mask, navigation, animation, keyboard viewer, direct no-script links and contacts under the effective policy. Check console violations and third-party requests including Cloudflare injections.
+
+Block release on accidental disclosure, broken dependencies or policy regressions. Get explicit approval for the reviewed SHA and disclose residual historical access before merging. Recheck live headers, asset digests and public copies after release. Never restore unmarked images during a rollback without disclosing the risk and getting authorization.
+
 ## Validation
 If authorized and executed, verify merge SHA, Pages success and live smoke checks. Report failures immediately. A rollback also requires separate explicit approval. For edits, follow the README test checklist and inspect the final diff for unrelated changes.
 

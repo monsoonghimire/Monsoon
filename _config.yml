@@ -1,0 +1,5 @@
+# GitHub Pages branch builds use Jekyll. This only excludes files from its output.
+# Public repository files and Git history remain accessible.
+exclude:
+  - assets/certificates/pythoncertificate.webp
+  - assets/certificates/Rtcfcertificate.webp
