@@ -13,12 +13,12 @@ Approved title, issuer, issue date, description, sanitized public image or PDF, 
 
 ## Workflow
 1. Read and follow root AGENTS.md and README.md. Verify monsoonghimire/Monsoon, branch `redesign/portfolio-v2` and pending changes. Keep all development there. Preserve private data and hosting settings. Never change main or publish without explicit owner approval.
-2. Confirm the credential and permission to share. Inspect metadata, QR codes, identifiers and linked records. Stop if sensitive or unconfirmed.
-3. Check for duplicates by title, issuer and date. Optimize the sanitized asset in assets/certificates/. Never commit the original private document.
-4. Copy the commented certificates example in js/data.js as an active entry. Set file, type (image or pdf), alt and verified fields. Omit unavailable verification links.
+2. Verify issuer, title, date and permission. Inspect identifiers, signatures, QR codes and metadata for privacy risks.
+3. Save only an approved image in assets/certificates/. Add title, issuer, date, type, description, details, width, height and file to certificates in js/data.js.
+4. Run node scripts/build.js. Verify image proportions, keyboard access and no-script direct links.
 
 ## Validation
-Check path case, preview, keyboard close for images, PDF opening and verification destination. For edits, follow the README test checklist and inspect the final diff for unrelated changes.
+Check path case, preview, keyboard close for images, and direct image destination. For edits, follow the README test checklist and inspect the final diff for unrelated changes.
 
 ## Expected output
 Credential entry, safe asset path and preview findings. Explain decisions plainly. List actual checks, failures and skipped checks.

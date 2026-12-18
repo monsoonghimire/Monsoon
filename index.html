@@ -1,125 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Monsoon Ghimire — Student Developer</title>
-  <meta name="description" content="Monsoon Ghimire is a student developer exploring software engineering, Python, C and machine learning, and building practical projects.">
-  <meta name="theme-color" content="#0a0b0d">
-  <link rel="canonical" href="https://monsoonghimire.com.np/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Monsoon Ghimire">
-  <meta property="og:title" content="Monsoon Ghimire — Student Developer">
-  <meta property="og:description" content="Student developer exploring software engineering, programming and machine learning.">
-  <meta property="og:url" content="https://monsoonghimire.com.np/">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/animation.css">
-  <link rel="stylesheet" href="css/responsive.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monsoon Ghimire — Student &amp; Aspiring Developer</title>
+<meta name="description" content="Science student, aspiring developer and technology enthusiast from Nepal. Exploring the intersection of programming, artificial intelligence and creative design.">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://monsoonghimire.com.np/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://monsoonghimire.com.np/">
+<meta property="og:title" content="Monsoon Ghimire — Student &amp; Aspiring Developer">
+<meta property="og:description" content="Science student, aspiring developer and technology enthusiast from Nepal. Exploring the intersection of programming, artificial intelligence and creative design.">
+<meta property="og:image" content="https://monsoonghimire.com.np/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="ambient" aria-hidden="true"></div>
-
-  <header class="site-header" id="site-header">
-    <nav class="nav container" aria-label="Primary">
-      <a class="brand" href="#home" aria-label="Monsoon Ghimire, home"><span class="brand-mark">MG</span><span class="brand-name">Monsoon Ghimire</span></a>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu"><span></span><span></span></button>
-      <ul class="nav-menu" id="nav-menu">
-        <li><a href="#home" data-nav>Home</a></li>
-        <li><a href="#about" data-nav>About</a></li>
-        <li><a href="#skills" data-nav>Skills</a></li>
-        <li><a href="#projects" data-nav>Projects</a></li>
-        <li><a href="#certificates" data-nav>Certificates</a></li>
-        <li><a href="#journey" data-nav>Journey</a></li>
-        <li><a href="#contact" data-nav>Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero container" id="home" aria-labelledby="hero-title">
-      <p class="status reveal"><span class="status-dot" aria-hidden="true"></span><span data-bind="status">Student developer</span></p>
-      <p class="eyebrow reveal">Monsoon Ghimire</p>
-      <h1 class="hero-title reveal" id="hero-title">Building ideas into <span class="grad">meaningful digital experiences.</span></h1>
-      <p class="hero-lead reveal" data-bind="intro">I’m Monsoon Ghimire — a student developer exploring software engineering, programming, and machine learning. I enjoy understanding how things work and turning ideas into practical projects.</p>
-      <p class="hero-focus reveal"><span class="label">Currently learning</span> <span data-bind="learningFocus">Python, C and machine learning</span></p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="#projects">View projects</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
-        <span class="social-inline" data-social></span>
-      </div>
-    </section>
-
-    <section class="section container" id="about" aria-labelledby="about-title">
-      <div class="section-head reveal"><span class="index">01</span><h2 id="about-title">About</h2></div>
-      <div class="about-grid">
-        <figure class="portrait reveal" id="portrait"></figure>
-        <div class="about-text reveal" id="about-text"></div>
-      </div>
-    </section>
-
-    <section class="section container" id="skills" aria-labelledby="skills-title">
-      <div class="section-head reveal"><span class="index">02</span><h2 id="skills-title">Skills</h2></div>
-      <ul class="legend reveal" aria-label="Skill level legend">
-        <li><span class="dot dot-using"></span>Actively using</li>
-        <li><span class="dot dot-basic"></span>Basic understanding</li>
-        <li><span class="dot dot-exploring"></span>Exploring</li>
-      </ul>
-      <div class="skills" id="skills-list"></div>
-    </section>
-
-    <section class="section container" id="projects" aria-labelledby="projects-title">
-      <div class="section-head reveal"><span class="index">03</span><h2 id="projects-title">Projects</h2></div>
-      <div class="projects" id="projects-list"></div>
-    </section>
-
-    <section class="section container" id="certificates" aria-labelledby="certs-title">
-      <div class="section-head reveal"><span class="index">04</span><h2 id="certs-title">Certificates &amp; achievements</h2></div>
-      <div class="certs" id="certs-list"></div>
-    </section>
-
-    <section class="section container" id="journey" aria-labelledby="journey-title">
-      <div class="section-head reveal"><span class="index">05</span><h2 id="journey-title">Journey</h2></div>
-      <ol class="timeline" id="journey-list"></ol>
-    </section>
-
-    <section class="section container" id="contact" aria-labelledby="contact-title">
-      <div class="section-head reveal"><span class="index">06</span><h2 id="contact-title">Contact</h2></div>
-      <div class="contact-grid">
-        <div class="reveal">
-          <p class="contact-lead">Want to talk about a project, a question, or an idea? Send a message and I’ll get back to you.</p>
-          <p class="contact-email" id="contact-email"></p>
-          <div class="social-list" data-social></div>
-        </div>
-        <form class="contact-form reveal" id="contact-form" novalidate>
-          <label for="cf-name">Name</label>
-          <input id="cf-name" name="name" type="text" autocomplete="name">
-          <label for="cf-message">Message</label>
-          <textarea id="cf-message" name="message" rows="5" required></textarea>
-          <button class="btn btn-primary" type="submit">Open in email app</button>
-          <p class="form-note" id="form-note" role="status">This opens your own email app with the message filled in.</p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer container">
-    <p>© <span id="year"></span> Monsoon Ghimire. Keep learning, keep building.</p>
-    <div class="social-inline" data-social></div>
-  </footer>
-
-  <dialog class="cert-dialog" id="cert-dialog" aria-label="Certificate preview">
-    <button class="dialog-close" type="button" id="dialog-close" aria-label="Close preview">×</button>
-    <figure><img id="dialog-img" alt=""><figcaption id="dialog-cap"></figcaption></figure>
-  </dialog>
-
-  <noscript><p class="noscript">This site uses JavaScript to display projects, skills and certificates. See <a href="https://github.com/monsoonghimire">github.com/monsoonghimire</a>.</p></noscript>
-
-  <script src="js/data.js"></script>
-  <script src="js/animation.js"></script>
-  <script src="js/navigation.js"></script>
-  <script src="js/main.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a class="logo" href="#home" aria-label="Monsoon Ghimire home">monsoon.</a>
+<button id="menu" aria-expanded="false" aria-controls="links" hidden>Menu</button>
+<div id="links"><a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#certificates">Certificates</a>
+<a href="projects.html">Projects</a>
+<a href="#contact">Contact<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+</nav></header>
+<main id="main" class="wrap">
+<section id="home">
+<div class="portrait"><img src="assets/images/profile/Myphoto.webp" alt="Monsoon Ghimire wearing sunglasses" fetchpriority="high"></div>
+<div class="copy">
+<h1>Hello, I'm<br>Monsoon.</h1>
+<p class="tag">Refine Yourself.<br>Build the Future.</p>
+<p class="role">Student &amp; Aspiring Developer</p><p class="intro">Science student, aspiring developer and technology enthusiast from Nepal. Exploring the intersection of programming, artificial intelligence and creative design.</p>
+<a class="button" href="#about">Get to know me <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></svg></a>
+</div>
+<div class="baseline"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Based in Nepal</span>
+<a aria-label="GitHub" href="https://github.com/monsoonghimire"><img src="assets/icons/github.svg" class="github" alt=""></a><a aria-label="LinkedIn" href="https://www.linkedin.com/in/monsoon-ghimire-36b8a834a/"><img src="assets/icons/linkedin.svg" class="linkedin" alt=""></a><a aria-label="Instagram" href="https://www.instagram.com/mon._.soon7/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2h8q6 0 6 6v8q0 6-6 6H8q-6 0-6-6V8q0-6 6-6M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0M18 6h.1"/></svg></a></div>
+</section>
+<section id="about"><h2>About me</h2><div><p>I'm Monsoon Ghimire, a science student and aspiring developer from Nepal, currently pursuing Class 12 Science at Everest English Boarding School.</p>
+<p>My interests lie in software development, artificial intelligence and creative design. I enjoy exploring how technology works, experimenting with new ideas and turning what I learn into practical digital projects.</p>
+<p>Beyond programming, I enjoy gaming, discovering emerging technologies and developing new skills. I believe meaningful progress comes from curiosity, consistency and a willingness to keep learning.</p>
+<p>My ambition is to build a career in software development and artificial intelligence while creating technology that makes a meaningful difference.</p></div></section>
+<section id="skills"><h2>Technical skills</h2><ul><li><img src="assets/icons/python.svg" class="python" alt=""><h3>Python</h3>Intermediate</li>
+<li><img src="assets/icons/c.svg" class="c" alt=""><h3>C</h3>Intermediate</li>
+<li><img src="assets/icons/html5.svg" class="html5" alt=""><h3>HTML</h3>Advanced</li>
+<li><img src="assets/icons/css3.svg" class="css3" alt=""><h3>CSS</h3>Intermediate</li>
+<li><img src="assets/icons/javascript.svg" class="javascript" alt=""><h3>JavaScript</h3>Intermediate</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5a9 3 0 1 0 18 0 9 3 0 1 0-18 0v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg><h3>SQL</h3>Beginner</li>
+<li><img src="assets/icons/django.svg" class="django" alt=""><h3>Django</h3>Exploring</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3"/></svg><h3>Artificial Intelligence</h3>Exploring</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 6-12 6M6 6v12M6 4a2 2 0 1 0 .01 0M6 16a2 2 0 1 0 .01 0M18 10a2 2 0 1 0 .01 0M12 3l6 9-6 9"/></svg><h3>Machine Learning</h3>Exploring</li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg><h3>Data Structures</h3>Exploring</li></ul></section>
+<section id="certificates"><h2>Certificates</h2><div class="gallery"><article>
+<a class="preview" href="assets/certificates/pythoncertificate.webp"><img width="1600" height="1182" src="assets/certificates/pythoncertificate.webp" alt="Open Python Certificate of Excellence" fetchpriority="low"></a>
+<div class="meta">Course completion certificate <span>9 May 2025</span></div>
+<h3>Python Certificate of Excellence</h3><strong>Scaler Topics</strong>
+<p>Python Course for Beginners With Certification: Mastering the Essentials<br>121 video tutorials, 16 modules and 10 challenges</p></article>
+<article>
+<a class="preview" href="assets/certificates/Rtcfcertificate.webp"><img width="1179" height="810" src="assets/certificates/Rtcfcertificate.webp" alt="Open Mastering AI with Effective Prompt Engineering" fetchpriority="low"></a>
+<div class="meta">Certificate of Attendance <span>17 November 2026</span></div>
+<h3>Mastering AI with Effective Prompt Engineering</h3><strong>National Academy of Vocational Training (NAVT)</strong>
+<p>Government of Nepal, Ministry of Youth, Labour and Employment<br>2 hours</p></article></div></section>
+<section id="contact"><div><h2>Let's connect.</h2><p>Always open to meaningful conversations, new ideas and opportunities to learn.</p></div>
+<div class="rows"><a href="mailto:origmonsoon@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8 10-8"/></svg><strong>Email</strong><span>origmonsoon@gmail.com</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://github.com/monsoonghimire"><img src="assets/icons/github.svg" class="github" alt=""><strong>GitHub</strong><span>@monsoonghimire</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://www.linkedin.com/in/monsoon-ghimire-36b8a834a/"><img src="assets/icons/linkedin.svg" class="linkedin" alt=""><strong>LinkedIn</strong><span>Monsoon Ghimire</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://www.instagram.com/mon._.soon7/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2h8q6 0 6 6v8q0 6-6 6H8q-6 0-6-6V8q0-6 6-6M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0M18 6h.1"/></svg><strong>Instagram</strong><span>@mon._.soon7</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://www.facebook.com/profile.php?id=61576195113876"><img src="assets/icons/facebook.svg" class="facebook" alt=""><strong>Facebook</strong><span>Monsoon Ghimire</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></section>
+</main>
+<footer class="wrap"><a class="logo" href="#home" aria-label="Monsoon Ghimire home">monsoon.</a><small>© 2026 Monsoon Ghimire</small></footer>
+<dialog aria-label="Certificate viewer"><button aria-label="Close certificate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img alt=""><a href="#certificates">Open original image <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></dialog>
+<script src="js/main.js"></script>
 </body>
 </html>

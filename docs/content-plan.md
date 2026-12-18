@@ -1,30 +1,8 @@
-# Portfolio content plan
+# Static content workflow
 
-Proposal only. No rendering changes or new data fields are active in this phase.
+The central editor is js/data.js. Run `node scripts/build.js` to generate the three HTML pages and `node scripts/build.js --check` to detect stale output. Run only trusted repository code. See [maintenance instructions](../README.md) for the current schema. No database or browser-side data loading is required. Do not publish unsupported claims, sensitive data or unapproved originals.
 
-## One place to edit
 
-Keep the existing window.SITE_DATA object in js/data.js. Use plain text and relative asset paths. Leave missing links null and lists empty. Avoid copying biographies or project summaries into a second editable store.
-
-| Area | Current fields | Suggested extension |
-| --- | --- | --- |
-| Identity and contact | profile.name, status, intro, about, email | Optional public contact preference and resume with a sanitized PDF path and descriptive label |
-| Photos | profile.photo and photoAlt | Keep one optimized portrait unless additional approved variants are needed |
-| Education and journey | journey entries with when, title, text | Add optional kind for education and derive the education view by filtering the same entries |
-| Skills and learning | skills categories with name and level, profile.learningFocus text | Give skills stable IDs and reference them in a focus list. Generate the focus sentence from names. Current study can include an actively used skill. |
-| Projects | projects with summary, does, learned, tech, links and image | Add status, contribution and optional caseStudy with problem, approach, tradeoffs and verified outcome |
-| Credentials | certificates with file, type, issuer, date and verifyUrl | Add kind for achievements and support entries without a document |
-| Social profiles | social entries with label and url | Keep approved HTTPS links only |
-
-## Future static HTML workflow
-
-1. Keep editing js/data.js. Make the same plain data object available to a small local vanilla JavaScript script using Node’s built-in modules. Load only trusted reviewed code. No database, package dependency or hosted service is needed.
-2. Validate required fields, level values, unique IDs, links and local files. Escape text and attributes. Allow only safe local paths and approved URL schemes. Exclude private material before editing the file.
-3. Generate marked regions of index.html, including metadata, introduction, biography, education, skills, projects, credentials, journey and ordinary contact, résumé and social links. Omit empty sections and matching navigation. Provide normal document links for previews.
-4. Replace duplicate browser-side rendering with enhancements for navigation, dialogs and motion. Keep mobile navigation usable without scripts. Provide a visible email link independently of the form.
-5. Document a single regeneration command when implemented. Commit the generated HTML with the source so Pages still serves plain files. Add a check that regeneration produces no differences. Test with JavaScript disabled and enabled, checking identical facts, links and no duplicate sections.
-
-Until implemented, follow README.md for manual introduction and metadata updates. Most sections still require JavaScript.
 
 ## Private intake checklist
 

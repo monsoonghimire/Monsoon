@@ -1,6 +1,6 @@
 # Monsoon Ghimire’s portfolio
 
-[Live site](https://monsoonghimire.com.np/) · Plain HTML, CSS and JavaScript. No build or package installation required.
+[Live site](https://monsoonghimire.com.np/) · Plain HTML, CSS and JavaScript. No build needed to preview.
 
 ## Work safely
 
@@ -17,35 +17,23 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open http://127.0.0.1:8000/ in a browser. Stop the preview with Ctrl+C. In an existing checkout, inspect `git status` first. With a clean tree, run `git fetch origin`, `git switch redesign/portfolio-v2` and `git pull --ff-only origin redesign/portfolio-v2`. Stop if Git reports conflicts or divergence.
 
-## File map
+## File map and content updates
 
-- `index.html` holds page sections, navigation, introductory fallback text and search metadata.
-- `css/style.css` defines the design system and layout. `css/responsive.css` adjusts screen sizes. `css/animation.css` provides optional motion.
-- Root `animations.css` is an unused older copy retained for review. Edit only the active stylesheet in css/.
-- `js/data.js` contains portfolio data. `js/main.js` renders it and handles contact and certificate previews. `js/navigation.js` manages the menu and active section. `js/animation.js` triggers optional effects.
-- `assets/icons/favicon.svg` is the temporary MG tab icon. `CNAME` holds the production domain.
-- `AGENTS.md` defines repository rules. This README covers maintenance.
+The committed HTML is ready to preview. Node.js 20+ is only needed to change content. No package installation is required. From the repository root, edit **js/data.js**, run `node scripts/build.js`, then run `node scripts/build.js --check`. Refresh the preview. Commit the data, approved assets and regenerated pages together. Never hand-edit generated HTML.
 
-## Update content
-
-Edit one entry at a time in `js/data.js`. Copy an existing item, keep commas between items and check the preview after saving. Only use verified public information. Create the suggested media directories when adding the first file. Use lowercase filenames, exact capitalization in paths and optimized files without private metadata.
-
-| Update | Steps |
-| --- | --- |
-| Profile and SEO | Edit profile.status, intro, learningFocus and about. Match the static introduction, title, description and sharing metadata in index.html to verified changes. |
-| Contact and social | Set profile.email only to an approved public address. The form opens a local email app and cannot send directly. Check the draft recipient without sending. Edit social entries using label and a full HTTPS url. |
-| Portrait | Save under assets/images/profile/ and set profile.photo and photoAlt. An empty path displays MG. |
-| Skills | Add a category or copy an item with name and level. Use using, basic or exploring. |
-| Projects | Copy a project. Fill name, summary, does, learned and tech. State learning or experimental status in the summary. Use full HTTPS repo and demo links or null. Set image and imageAlt for screenshots under assets/images/projects/. |
-| Certificates | Follow the commented example in certificates. Redact private details first. Place files under assets/certificates/, set file and type (image or pdf), title, issuer, date, description, alt and optional verifyUrl. Check preview and verification links. |
-| Journey | Add a verified milestone with when, title and text. |
-| Branding | Edit shared variables in css/style.css. Replace assets/icons/favicon.svg at the same path and check the tab after refreshing. |
+- **Profile and education** — Edit profile fields and about paragraphs. Keep the display name and first name consistent. Use a public WebP portrait in assets/images/profile/ and update photo and photoAlt. Review the crop in css/style.css at desktop and phone widths.
+- **Contacts** — Each social entry uses label, icon, value and an HTTPS url. Email uses value alone for its address. Keep GitHub for the Projects destination. Review all five contact links without sending messages.
+- **Technical skills** — Copy a skills entry with name, level and icon. Levels are Beginner, Intermediate, Advanced or Exploring. Use a named symbol from scripts/build.js or an approved SVG basename in assets/icons/.
+- **Certificates** — Copy one certificates entry. Fill title, issuer, date, type, description, details, width and height in pixels. Set file to the public image under assets/certificates/. Redact private information before adding it. Check both the keyboard viewer and direct image link.
+- **Projects** — Add an object to projects with name, status and summary plus optional HTTPS repo and demo links. Verify the actual source and attribution first. Empty lists intentionally show only Projects and GitHub.
+- **Site files** — scripts/build.js produces index.html, projects.html and 404.html. css/style.css includes responsive styles. js/main.js enhances navigation and native dialogs. The older animation and navigation files are inactive. Keep CNAME unchanged. When adding pages check robots.txt, sitemap.xml and the social preview in assets/share.jpg.
+- **Licenses** — Manrope and Inter Latin variable WOFF2 files from Fontsource use the bundled SIL OFL notices. Brand SVGs from [Devicon v2.16.0](https://github.com/devicons/devicon/tree/v2.16.0) use assets/icons/LICENSE.txt. LinkedIn and Facebook colors were adapted for contrast. Marks belong to their respective owners.
 
 ## Test and share development work
 
 1. Check desktop, laptop, tablet and phone sizes. Look for clipping, side scrolling and unreadable text. Test keyboard focus, menu links and contact behavior.
 2. Reload with browser developer tools open. Check Console for errors and Network for missing resources. Verify the favicon and edited links or media.
-3. Try reduced motion and block js/animation.js. Content and navigation should remain usable. With all scripts disabled, the introduction and GitHub fallback remain, but dynamic sections still require JavaScript.
+3. Try reduced motion and block js/main.js. Content and navigation should remain usable. With all scripts disabled, verify all sections, menu links and direct certificate links remain available.
 4. Run `git diff --check` and inspect `git status --short --branch`. Stage only reviewed files, inspect `git diff --cached`, commit and push only with `git push origin HEAD:refs/heads/redesign/portfolio-v2` from the development branch. Report what was tested and any limitations.
 
 ## Release and rollback
@@ -77,7 +65,7 @@ Each workflow lives in `.agents/skills/<name>/SKILL.md`. Its YAML header names t
 | [portfolio-audit](.agents/skills/portfolio-audit/SKILL.md) | `$portfolio-audit Audit the development branch read-only.` |
 | [portfolio-release](.agents/skills/portfolio-release/SKILL.md) | `$portfolio-release Prepare a release review only. Do not merge or publish.` |
 
-For content updates, supply the verified fields listed in **Update content** above. To add a technical skill, give the category, technology and level. To add a Codex workflow, create a unique lowercase hyphenated folder under .agents/skills/, copy the SKILL.md structure, match its name to the folder, define a narrow trigger and test it with a read-only prompt. Keep the production safeguards and update this table.
+For content updates, supply the verified fields listed in **Update content** above. To add a technical skill, give the technology, icon and level. To add a Codex workflow, create a unique lowercase hyphenated folder under .agents/skills/, copy the SKILL.md structure, match its name to the folder, define a narrow trigger and test it with a read-only prompt. Keep the production safeguards and update this table.
 
 ### Preview and approval
 

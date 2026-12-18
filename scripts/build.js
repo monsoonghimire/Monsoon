@@ -1,0 +1,162 @@
+// Generate static pages with Node's standard library. No browser-side data dependency.
+const fs = require("node:fs");
+process.chdir(__dirname + "/..");
+const data = require("../js/data.js");
+const { profile: p, projects, certificates, social, skills } = data;
+const e = (value) =>
+  String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+function url(value) {
+  if (new URL(value).protocol !== "https:") throw Error("Expected HTTPS");
+  return e(value);
+}
+function local(file) {
+  if (!/^assets\/[\w/-]+\.(webp|png|jpg|svg)$/.test(file))
+    throw Error("Invalid media path");
+  return fs.existsSync(file);
+}
+const symbols = {
+  arrow: "M5 19 19 5M5 5h14v14",
+  down: "M12 3v18M5 14l7 7 7-7",
+  pin: "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+  mail: "M2 5h20v14H2zM2 6l10 8 10-8",
+  instagram:
+    "M8 2h8q6 0 6 6v8q0 6-6 6H8q-6 0-6-6V8q0-6 6-6M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0M18 6h.1",
+  database:
+    "M3 5a9 3 0 1 0 18 0 9 3 0 1 0-18 0v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0",
+  chip: "M5 5h14v14H5zM9 9h6v6H9zM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3",
+  network:
+    "M6 6l12 6-12 6M6 6v12M6 4a2 2 0 1 0 .01 0M6 16a2 2 0 1 0 .01 0M18 10a2 2 0 1 0 .01 0M12 3l6 9-6 9",
+  tree: "M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4",
+  close: "M5 5l14 14M19 5 5 19",
+};
+function icon(key) {
+  if (Object.hasOwn(symbols, key))
+    return `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${symbols[key]}"/></svg>`;
+  const file = "assets/icons/" + key + ".svg";
+  if (!local(file)) throw Error("Missing icon " + key);
+  return `<img src="${file}" class="${e(key)}" alt="">`;
+}
+const contactURL = (s) => {
+  if (s.icon !== "mail") return url(s.url);
+  if (!/^[\w.+-]+@[\w.-]+$/.test(s.value)) throw Error("Invalid email");
+  return "mailto:" + s.value;
+};
+const site = "https://monsoonghimire.com.np/";
+const title = p.name + " — " + p.role;
+function page(name, body) {
+  const path = name === "index" ? "" : name + ".html";
+  const heading = e(
+    name === "index"
+      ? title
+      : name === "404"
+        ? "Page not found"
+        : "Projects — " + p.name,
+  );
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${heading}</title>
+<meta name="description" content="${e(name === "projects" ? "Projects by " + p.name + " on GitHub." : p.intro)}">
+<meta name="theme-color" content="#111111">
+${name === "404" ? '<base href="/"><meta name="robots" content="noindex">' : `<link rel="canonical" href="${site + path}">`}
+<meta property="og:type" content="website">
+<meta property="og:url" content="${site + path}">
+<meta property="og:title" content="${heading}">
+<meta property="og:description" content="${e(p.intro)}">
+<meta property="og:image" content="${site}assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+${body}
+</body>
+</html>
+`;
+}
+const logo =
+  '<a class="logo" href="#home" aria-label="Monsoon Ghimire home">monsoon.</a>';
+const certs = certificates
+  .map(
+    (c) => `<article>
+${local(c.file) ? `<a class="preview" href="${c.file}"><img width="${c.width}" height="${c.height}" src="${c.file}" alt="Open ${e(c.title)}" fetchpriority="low"></a>` : ""}
+<div class="meta">${e(c.type)} <span>${e(c.date)}</span></div>
+<h3>${e(c.title)}</h3><strong>${e(c.issuer)}</strong>
+<p>${e(c.description)}<br>${e(c.details)}</p></article>`,
+  )
+  .join("\n");
+const portrait = local(p.photo);
+if (!portrait || certificates.some(c => !local(c.file))) throw Error("Missing portfolio media");
+const home = `<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+${logo}
+<button id="menu" aria-expanded="false" aria-controls="links" hidden>Menu</button>
+<div id="links">${[
+  "Home",
+  "About",
+  "Skills",
+  "Certificates",
+  "Projects",
+  "Contact",
+]
+  .map(
+    (label) =>
+      `<a href="${label === "Projects" ? "projects.html" : "#" + label.toLowerCase()}">${label}${label === "Contact" ? icon("arrow") : ""}</a>`,
+  )
+  .join("\n")}</div>
+</nav></header>
+<main id="main" class="wrap">
+<section id="home">
+${portrait ? `<div class="portrait"><img src="${p.photo}" alt="${e(p.photoAlt)}" fetchpriority="high"></div>` : ""}
+<div class="copy">
+<h1>${e(p.greeting)}<br>${e(p.firstName)}.</h1>
+<p class="tag">${p.tagline.map(e).join("<br>")}</p>
+<p class="role">${e(p.role)}</p><p class="intro">${e(p.intro)}</p>
+<a class="button" href="#about">Get to know me ${icon("down")}</a>
+</div>
+<div class="baseline"><span>${icon("pin")} Based in ${e(p.location)}</span>
+${social
+  .slice(1, 4)
+  .map(
+    (s) =>
+      `<a aria-label="${e(s.label)}" href="${contactURL(s)}">${icon(s.icon)}</a>`,
+  )
+  .join("")}</div>
+</section>
+<section id="about"><h2>About me</h2><div>${p.about.map((a) => `<p>${e(a)}</p>`).join("\n")}</div></section>
+<section id="skills"><h2>Technical skills</h2><ul>${skills.map((s) => `<li>${icon(s.icon)}<h3>${e(s.name)}</h3>${e(s.level)}</li>`).join("\n")}</ul></section>
+<section id="certificates"><h2>Certificates</h2><div class="gallery">${certs}</div></section>
+<section id="contact"><div><h2>Let's connect.</h2><p>${e(data.contactIntro)}</p></div>
+<div class="rows">${social.map((s) => `<a href="${contactURL(s)}">${icon(s.icon)}<strong>${e(s.label)}</strong><span>${e(s.value)}</span>${icon("arrow")}</a>`).join("\n")}</div></section>
+</main>
+<footer class="wrap">${logo}<small>© ${new Date().getFullYear()} ${e(p.name)}</small></footer>
+<dialog aria-label="Certificate viewer"><button aria-label="Close certificate">${icon("close")}</button><img alt=""><a href="#certificates">Open original image ${icon("arrow")}</a></dialog>
+<script src="js/main.js"></script>`;
+const work = projects
+  .map(
+    (
+      x,
+    ) => `<article><h2>${e(x.name)}</h2><p>${e(x.status)} · ${e(x.summary)}</p>
+${x.repo ? `<a href="${url(x.repo)}">Source code</a>` : ""} ${x.demo ? `<a href="${url(x.demo)}">Demo</a>` : ""}</article>`,
+  )
+  .join("");
+const github = social.find((s) => s.icon === "github");
+const pages = {
+  index: home,
+  projects: `<main class="single"><h1>Projects</h1>${work}<a class="button" href="${url(github.url)}">GitHub ${icon("arrow")}</a></main>`,
+  404: '<main class="single"><h1>Page not found.</h1><a class="button" href="/">Back home</a></main>',
+};
+for (const [name, body] of Object.entries(pages)) {
+  const html = page(name, body);
+  if (process.argv.includes("--check")) {
+    if (fs.readFileSync(name + ".html", "utf8") !== html)
+      throw Error("Regenerate " + name);
+  } else fs.writeFileSync(name + ".html", html);
+}

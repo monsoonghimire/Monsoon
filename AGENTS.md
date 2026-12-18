@@ -20,7 +20,7 @@ These rules apply throughout this repository. Read README.md before editing.
 
 - Use semantic HTML, modern CSS and vanilla JavaScript unless Monsoon explicitly approves a technology change.
 - Keep updates beginner-friendly. Use js/data.js as the single source of personal information, skills, projects, certificates, journey and social links. Keep metadata and static fallbacks aligned. Avoid independent editable copies.
-- Preserve essential content and usable links when JavaScript fails. Favor static HTML for core information. Keep optional effects isolated and content visible by default. The existing dynamic sections still need static fallbacks.
+- Preserve essential content and usable links when JavaScript fails. Favor static HTML for core information. Keep optional effects isolated and content visible by default. Regenerate static pages using node scripts/build.js and check with node scripts/build.js --check.
 - Optimize accessibility with meaningful headings, descriptive links, labels, alt text, contrast, keyboard support and visible focus. Maintain SEO with descriptive titles, accurate metadata, canonical URLs and crawlable content.
 - Keep pages fast. Compress and resize photographs and visual assets, reserve image dimensions and defer below-the-fold images. Avoid unnecessary dependencies and third-party requests.
 - Protect security and privacy. Never publish private information, credentials, API keys or sensitive certificate details, including in commits, screenshots or metadata. Strip location data and redact sensitive fields before adding files. Validate link schemes, render text safely and keep secrets off the client.
