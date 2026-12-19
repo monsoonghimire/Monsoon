@@ -14,7 +14,7 @@ Approved title, issuer, issue date, description, sanitized public image or PDF, 
 ## Workflow
 1. Read and follow root AGENTS.md and README.md. Verify monsoonghimire/Monsoon, branch `redesign/portfolio-v2` and pending changes. Keep all development there. Preserve private data and hosting settings. Never change main or publish without explicit owner approval.
 2. Verify issuer, title, date and permission. Inspect identifiers, signatures, QR codes and metadata for privacy risks.
-3. Save only an approved image in assets/certificates/. Add title, issuer, date, type, description, details, width, height and file to certificates in js/data.js.
+3. Save only an approved lossless WebP display copy with an embedded PORTFOLIO COPY — monsoonghimire.com.np stamp in assets/certificates/ using a -portfolio.webp suffix. Add title, issuer, date, type, description, details, width, height and file to certificates in js/data.js.
 4. Run node scripts/build.js. Verify image proportions, keyboard access and no-script direct links.
 
 ## Validation

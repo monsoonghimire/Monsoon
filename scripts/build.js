@@ -1,6 +1,25 @@
 // Generate static pages with Node's standard library. No browser-side data dependency.
 const fs = require("node:fs");
+const { createHash } = require("node:crypto");
 process.chdir(__dirname + "/..");
+const check = process.argv.includes("--check");
+
+// Keep old fingerprints available to browsers with cached HTML.
+function fingerprint(source) {
+  const bytes = fs.readFileSync(source);
+  const digest = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
+  const file = source.replace(/\.(css|js)$/, `.${digest}.$1`);
+  if (file === source) throw Error("Unsupported asset: " + source);
+  if (!fs.existsSync(file)) {
+    if (check) throw Error("Missing generated asset: " + file);
+    fs.writeFileSync(file, bytes, { flag: "wx" });
+  } else if (!fs.readFileSync(file).equals(bytes)) {
+    throw Error("Unexpected contents in fingerprinted file: " + file);
+  }
+  return file;
+}
+const stylesheet = fingerprint("css/style.css");
+const browserScript = fingerprint("js/main.js");
 const data = require("../js/data.js");
 const { profile: p, projects, certificates, social, skills } = data;
 const e = (value) =>
@@ -10,7 +29,9 @@ const e = (value) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 function url(value) {
-  if (new URL(value).protocol !== "https:") throw Error("Expected HTTPS");
+  const target = new URL(value);
+  if (target.protocol !== "https:" || target.username || target.password)
+    throw Error("Expected a public HTTPS URL without credentials");
   return e(value);
 }
 function local(file) {
@@ -60,6 +81,8 @@ function page(name, body) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${heading}</title>
 <meta name="description" content="${e(name === "projects" ? "Projects by " + p.name + " on GitHub." : p.intro)}">
@@ -73,7 +96,7 @@ ${name === "404" ? '<base href="/"><meta name="robots" content="noindex">' : `<l
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icons/favicon.svg">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="${stylesheet}">
 </head>
 <body>
 ${body}
@@ -83,6 +106,11 @@ ${body}
 }
 const logo =
   '<a class="logo" href="#home" aria-label="Monsoon Ghimire home">monsoon.</a>';
+// Require approved, reviewable public variants. The suffix alone cannot prove stamping.
+for (const cert of certificates) {
+  if (!/^assets\/certificates\/[a-z0-9_-]+-portfolio\.webp$/i.test(cert.file))
+    throw Error("Expected a watermarked -portfolio.webp certificate");
+}
 const certs = certificates
   .map(
     (c) => `<article>
@@ -152,8 +180,8 @@ ${social
 <div class="rows">${social.map((s) => `<a href="${contactURL(s)}">${icon(s.icon)}<strong>${e(s.label)}</strong><span>${e(s.value)}</span>${icon("arrow")}</a>`).join("\n")}</div></section>
 </main>
 <footer class="wrap">${logo}<small>© ${new Date().getFullYear()} ${e(p.name)}</small></footer>
-<dialog aria-label="Certificate viewer"><button aria-label="Close certificate">${icon("close")}</button><img alt=""><a href="#certificates">Open original image ${icon("arrow")}</a></dialog>
-<script src="js/main.js"></script>`;
+<dialog aria-label="Certificate viewer"><button aria-label="Close certificate">${icon("close")}</button><img alt=""><a href="#certificates">Open full-size image ${icon("arrow")}</a></dialog>
+<script src="${browserScript}"></script>`;
 const pages = {
   index: home,
   projects: `<main class="single"><h1>Projects</h1>${projectBody.replaceAll("<h3>", "<h2>").replaceAll("</h3>", "</h2>")}<a href="index.html#projects">Back to portfolio</a></main>`,
@@ -161,7 +189,7 @@ const pages = {
 };
 for (const [name, body] of Object.entries(pages)) {
   const html = page(name, body);
-  if (process.argv.includes("--check")) {
+  if (check) {
     if (fs.readFileSync(name + ".html", "utf8") !== html)
       throw Error("Regenerate " + name);
   } else fs.writeFileSync(name + ".html", html);

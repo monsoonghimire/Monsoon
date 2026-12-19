@@ -19,12 +19,13 @@ Open http://127.0.0.1:8000/ in a browser. Stop the preview with Ctrl+C. In an ex
 
 ## File map and content updates
 
-The committed HTML is ready to preview. Node.js 20+ is only needed to change content. No package installation is required. From the repository root, edit **js/data.js**, run `node scripts/build.js`, then run `node scripts/build.js --check`. Refresh the preview. Commit the data, approved assets and regenerated pages together. Never hand-edit generated HTML.
+The committed HTML is ready to preview. Use Node.js 20+ to rebuild after editing content, CSS or JavaScript. No package installation is required. From the repository root, edit **js/data.js**, run `node scripts/build.js`, then run `node scripts/build.js --check`. Refresh the preview. Commit the data, approved assets and regenerated pages together. Never hand-edit generated HTML.
 
+- **Browser caching** — Edit only `css/style.css` and `js/main.js` for styling and interactions. Rebuild, then commit the source, new hash-named copies in those folders and generated HTML together. The first 16 hex digits of each SHA-256 digest identify its contents. Never edit or overwrite a fingerprinted copy. Keep older copies for cached pages and rollbacks. Run `node scripts/build.js --check` from a clean checkout to catch missing or stale files.
 - **Profile and education** — Edit profile fields and about paragraphs. Keep the display name and first name consistent. Use a public WebP portrait in assets/images/profile/ and update photo and photoAlt. Review the crop in css/style.css at desktop and phone widths.
 - **Contacts** — Each social entry uses label, icon, value and an HTTPS url. Email uses value alone for its address. Keep GitHub for the Projects destination. Review all five contact links without sending messages.
 - **Technical skills** — Copy a skills entry with name, level and icon. Levels are Beginner, Intermediate, Advanced or Exploring. Use a named symbol from scripts/build.js or an approved SVG basename in assets/icons/.
-- **Certificates** — Copy one certificates entry. Fill title, issuer, date, type, description, details, width and height in pixels. Set file to the public image under assets/certificates/. Redact private information before adding it. Check both the keyboard viewer and direct image link.
+- **Certificates** — Copy one certificates entry. Fill title, issuer, date, type, description, details, width and height in pixels. Use only approved stamped files ending in -portfolio.webp under assets/certificates/. Redact private information before adding it. Check both the keyboard viewer and direct image link. See [privacy and release checks](docs/security.md).
 - **Projects** — Add an object to projects with name, status and summary plus optional HTTPS repo and demo links. Verify the actual source and attribution first. Both the homepage and projects.html use projectIntro until the first verified project replaces it.
 - **Site files** — scripts/build.js produces index.html, projects.html and 404.html. css/style.css includes responsive styles. js/main.js enhances navigation and native dialogs. The older animation and navigation files are inactive. Keep CNAME unchanged. When adding pages check robots.txt, sitemap.xml and the social preview in assets/share.jpg.
 - **Licenses** — Manrope and Inter Latin variable WOFF2 files from Fontsource use the bundled SIL OFL notices. Brand SVGs from [Devicon v2.16.0](https://github.com/devicons/devicon/tree/v2.16.0) use assets/icons/LICENSE.txt. LinkedIn and Facebook colors were adapted for contrast. Marks belong to their respective owners.
@@ -33,7 +34,7 @@ The committed HTML is ready to preview. Node.js 20+ is only needed to change con
 
 1. Check desktop, laptop, tablet and phone sizes. Look for clipping, side scrolling and unreadable text. Test keyboard focus, menu links and contact behavior.
 2. Reload with browser developer tools open. Check Console for errors and Network for missing resources. Verify the favicon and edited links or media.
-3. Try reduced motion and block js/main.js. Content and navigation should remain usable. With all scripts disabled, verify all sections, menu links and direct certificate links remain available.
+3. Try reduced motion and block the generated js/main.*.js request. Content and navigation should remain usable. With all scripts disabled, verify all sections, menu links and direct certificate links remain available.
 4. Run `git diff --check` and inspect `git status --short --branch`. Stage only reviewed files, inspect `git diff --cached`, commit and push only with `git push origin HEAD:refs/heads/redesign/portfolio-v2` from the development branch. Report what was tested and any limitations.
 
 ## Release and rollback
