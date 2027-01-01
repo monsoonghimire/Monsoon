@@ -30,6 +30,17 @@ module.exports = {
   ],
   certificates: [
     {
+      title: "Sabaika Lagi AI – 4 Days AI Training for Students",
+      issuer: "Digital Solution Pvt. Ltd.",
+      date: "1 January 2027",
+      type: "Certificate of Completion",
+      description: "Completed the four-day online AI training for students",
+      details: "Passed the final assessment",
+      width: 1536,
+      height: 1086,
+      file: "assets/certificates/sabaika-lagi-ai-portfolio.webp",
+    },
+    {
       title: "Python Certificate of Excellence",
       issuer: "Scaler Topics",
       date: "9 May 2025",
@@ -59,7 +70,18 @@ module.exports = {
     description: "A space for my ideas, experiments and personal projects.",
     action: "Explore my GitHub",
   },
-  projects: [],
+  projects: [
+    {
+      name: "GPA Nepal",
+      status: "Live",
+      showStatus: false,
+      summary: "A free, unofficial GPA calculator for Nepal's BLE Class 8, SEE Class 10 and NEB Class 12 examinations. Built with HTML, CSS and JavaScript, with credit-weighted grading, private PDF reports and student guides.",
+      demo: "https://gpa.monsoonghimire.com.np/",
+      demoLabel: "Open GPA Nepal",
+      repo: "https://github.com/monsoonghimire/gpa-nepal",
+      repoLabel: "View source code",
+    },
+  ],
   contactIntro:
     "Always open to meaningful conversations, new ideas and opportunities to learn.",
   social: [
