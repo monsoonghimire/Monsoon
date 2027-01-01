@@ -740,3 +740,111 @@ footer {
     }
   }
 }
+
+/* Project showcase — keep the work, not decoration, in focus. */
+#projects {
+  display: block;
+}
+#projects .project-body {
+  margin-top: clamp(24px, 3.5vw, 48px);
+}
+.project-card {
+  border: 1px solid var(--line);
+  background: #171717;
+  border-radius: 14px;
+}
+.project-card.has-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+}
+.project-media {
+  margin: 14px;
+  min-width: 0;
+  background: #f5f5f5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.project-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.project-copy {
+  min-width: 0;
+  padding: clamp(22px, 3.3vw, 48px);
+}
+.project-copy h3,
+.project-copy h2 {
+  font: 650 clamp(25px, 3vw, 37px)/1.25 Manrope, sans-serif;
+  letter-spacing: -0.04em;
+}
+.project-copy > p {
+  margin-top: 14px;
+  color: var(--soft);
+  max-width: 48ch;
+  line-height: 1.65;
+}
+.project-copy .project-stack {
+  font-size: 13px;
+  color: #d1d1d1;
+  margin-top: 20px;
+  letter-spacing: 0;
+}
+.project-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.project-action,
+.single article .project-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid #626262;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.project-action img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.project-action.primary {
+  color: #111;
+  background: #f5f5f5;
+  border-color: #f5f5f5;
+}
+.project-action:hover {
+  background: #333;
+}
+.project-action.primary:hover {
+  background: #d9d9d9;
+}
+.projects-page {
+  max-width: 1248px;
+  padding-block: 48px;
+  align-content: start;
+}
+@media (max-width: 900px) {
+  .project-card.has-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-media {
+    margin: 12px 12px 0;
+  }
+  .project-copy {
+    padding: 22px;
+  }
+}
+@media (max-width: 400px) {
+  .project-action {
+    width: 100%;
+  }
+}
