@@ -123,10 +123,22 @@ ${local(c.file) ? `<a class="preview" href="${c.file}"><img width="${c.width}" h
 const portrait = local(p.photo);
 if (!portrait || certificates.some((c) => !local(c.file)))
   throw Error("Missing portfolio media");
-const work = projects
-  .map((x) => `<article><h3>${e(x.name)}</h3><p>${x.showStatus === false ? "" : e(x.status) + " · "}${e(x.summary)}</p>
-${[x.demo && `<div><a class="github-link" href="${url(x.demo)}">${e(x.demoLabel || "Demo")} ${icon("arrow")}</a></div>`, x.repo && `<div><a class="github-link" href="${url(x.repo)}">${e(x.repoLabel || "Source code")} ${icon("arrow")}</a></div>`].filter(Boolean).join("\n")}</article>`)
-  .join("");
+const work = projects.map((x) => {
+  if (x.image && (!local(x.image) || !x.imageAlt || !Number.isInteger(x.imageWidth) || !Number.isInteger(x.imageHeight) || x.imageWidth < 1 || x.imageHeight < 1))
+    throw Error("Invalid project preview: " + x.name);
+  const image = x.image ? `<div class="project-media"><img src="${e(x.image)}" alt="${e(x.imageAlt)}" width="${x.imageWidth}" height="${x.imageHeight}" loading="lazy" decoding="async"></div>` : "";
+  const stack = x.stack?.length ? `<p class="project-stack">${x.stack.map(e).join(" · ")}</p>` : "";
+  const actions = [
+    x.demo && `<a class="project-action primary" href="${url(x.demo)}">${e(x.demoLabel || "View site")} ${icon("arrow")}</a>`,
+    x.repo && `<a class="project-action" href="${url(x.repo)}">${icon("github")} ${e(x.repoLabel || "Source code")}</a>`,
+  ].filter(Boolean).join("");
+  return `<article class="project-card${x.image ? " has-preview" : ""}">
+${image}<div class="project-copy">
+<h3>${e(x.name)}</h3>
+<p>${x.showStatus === false ? "" : e(x.status) + " · "}${e(x.summary)}</p>
+${stack}${actions ? `<div class="project-actions">${actions}</div>` : ""}
+</div></article>`;
+}).join("\n");
 const github = social.find((s) => s.icon === "github");
 const intro = data.projectIntro;
 const projectBody = `<div class="project-body">
@@ -180,7 +192,7 @@ ${social
 <script src="${browserScript}"></script>`;
 const pages = {
   index: home,
-  projects: `<main class="single"><h1>Projects</h1>${projectBody.replaceAll("<h3>", "<h2>").replaceAll("</h3>", "</h2>")}<a href="index.html#projects">Back to portfolio</a></main>`,
+  projects: `<main class="single projects-page"><h1>Projects</h1>${projectBody.replaceAll("<h3>", "<h2>").replaceAll("</h3>", "</h2>")}<a href="index.html#projects">Back to portfolio</a></main>`,
   404: '<main class="single"><h1>Page not found.</h1><a class="button" href="/">Back home</a></main>',
 };
 for (const [name, body] of Object.entries(pages)) {
