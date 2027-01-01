@@ -124,18 +124,14 @@ const portrait = local(p.photo);
 if (!portrait || certificates.some((c) => !local(c.file)))
   throw Error("Missing portfolio media");
 const work = projects
-  .map(
-    (
-      x,
-    ) => `<article><h3>${e(x.name)}</h3><p>${e(x.status)} · ${e(x.summary)}</p>
-${x.repo ? `<a href="${url(x.repo)}">Source code</a>` : ""} ${x.demo ? `<a href="${url(x.demo)}">Demo</a>` : ""}</article>`,
-  )
+  .map((x) => `<article><h3>${e(x.name)}</h3><p>${x.showStatus === false ? "" : e(x.status) + " · "}${e(x.summary)}</p>
+${[x.demo && `<div><a class="github-link" href="${url(x.demo)}">${e(x.demoLabel || "Demo")} ${icon("arrow")}</a></div>`, x.repo && `<div><a class="github-link" href="${url(x.repo)}">${e(x.repoLabel || "Source code")} ${icon("arrow")}</a></div>`].filter(Boolean).join("\n")}</article>`)
   .join("");
 const github = social.find((s) => s.icon === "github");
 const intro = data.projectIntro;
 const projectBody = `<div class="project-body">
-${work || `<h3>${e(intro.title)}</h3><p>${e(intro.description)}</p>`}
-<a class="github-link" href="${url(github.url)}">${e(intro.action)} ${icon("arrow")}</a></div>`;
+${work || `<h3>${e(intro.title)}</h3><p>${e(intro.description)}</p>
+<a class="github-link" href="${url(github.url)}">${e(intro.action)} ${icon("arrow")}</a>`}</div>`;
 const home = `<a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap" aria-label="Main">
 ${logo}
